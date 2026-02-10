@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HTML5 Geolocation Demo</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        #demo {
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>`navigator.geolocation` Demo</h1>
+    <p>Click the button below to get your current coordinates (latitude and longitude).</p>
+    <button onclick="getLocation()">Get Location</button>
+    <p id="demo">Location data will appear here.</p>
+
+    <script>
+        const x = document.getElementById("demo");
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                // The getCurrentPosition method takes a success callback, an error callback, and an options object
+                navigator.geolocation.getCurrentPosition(showPosition, showError, { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 });
+            } else {
+                x.innerHTML = "Geolocation is not supported by this browser.";
+                x.classList.add("error");
+            }
+        }
+
+        function showPosition(position) {
+            x.innerHTML = "Latitude: " + position.coords.latitude +
+                "<br>Longitude: " + position.coords.longitude +
+                "<br>Accuracy (meters): " + position.coords.accuracy +
+                "<br>Speed (m/s): " + position.coords.speed;
+            x.classList.add("success");
+            x.classList.remove("error");
+        }
+
+        function showError(error) {
+            let errorMessage = "";
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    errorMessage = "User denied the request for Geolocation. You must allow location access for the demo to work.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    errorMessage = "Location information is unavailable.";
+                    break;
+                case error.TIMEOUT:
+                    errorMessage = "The request to get user location timed out.";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    errorMessage = "An unknown error occurred.";
+                    break;
+            }
+            x.innerHTML = errorMessage;
+            x.classList.add("error");
+            x.classList.remove("success");
+        }
+    </script>
+</body>
+
+</html>
